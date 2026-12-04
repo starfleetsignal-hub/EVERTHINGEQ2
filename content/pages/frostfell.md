@@ -22,6 +22,18 @@ It's [[Frostfell Time]] in [[Norrath]]! Song fills the air, Norrathians bustle t
 
 Frostfell is a [[Live Events|Live Event]] that begins in December and is similar to real-world Christmas. It has numerous quests, unique collection quests, exciting achievements, special craftables, fun games, and more. Frostfell was first introduced to EverQuest II in 2005.
 
+## What's New in 2026
+
+*Frostfell started December 2, 2026 at 8:00 a.m. and ends January 4, 2027 at 11:59 p.m. PT. The official post attaches the time zone to the end time.*
+
+- **Event Gifting** is new. Santa's Sack of Gifting Generosity and Santa's Sock of Gifting Gratitude are free on the Marketplace. The [Event Gifting guide](https://www.everquest2.com/guides/eq2-event-gifting) has the steps. Giving and receiving each have a 30-day cooldown per person.
+- **Wuoshi** is on, except [[Deepice Dreams]], [[Special Delivery]], [[O Frostfell Tree]], [[Tis the Season]], [[Gift Giving]], [[Little Lost Goblin]], and [[Gallivanting Gifties]].
+- **Kael Drakkel** is on, except [[Deepice Dreams]], [[Special Delivery]], [[O Frostfell Tree]], [[Tis the Season]], [[Gift Giving]], and [[Little Lost Goblin]].
+- **Varsoon** has the full event.
+- **Live:** public quest Santa Slug is Crawling to Town, in New Halas in [[Frostfang Sea]]. [[Santa Glug]] has 16 tradable gifts (11 new), once every 18 hours. [[Gerbi Frostfoot (Frostfell)|Gerbi Frostfoot]] has 9 new items for all levels. New crafting books are Frostfell Outfits You Can Make XIX, Frostfell Feasts and Decorative Crafts XIX, and Scholarly Pursuits for a Festive Frostfell XIX. The announcement also shows Essence of Deepice Weapon Auras.
+
+The 2025 notes below are last year's run.
+
 ## What's New in 2025
 
 *Frostfell will start December 2nd, 2025 at 8:00 a.m. PST (after Live game update) and will end on January 5th, 2026, at 11:59 p.m. PST.*

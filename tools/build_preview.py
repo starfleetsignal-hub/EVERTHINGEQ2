@@ -535,21 +535,23 @@ def gear_index():
     return shards, tiers, types, stat_count
 
 # Live (holiday) events in calendar order: name, main page, the real-world holiday it matches, dates
-# (month, day, month, day, year: the latest dates announced on each event's wiki page, and the year they are for;
+# (month, day, month, day, year: the latest official dates, and the year they are for;
 # 0 = every month), and the category names that mark its content. Pages also join an event through their `events:`
-# front matter. Update the dates (and year) each time the wiki announces the next run.
+# front matter. The 2027 runs are from Kaitheel's December 2, 2026 forum calendar. Frostfell keeps the
+# December 2, 2026–January 4, 2027 run, which is on now. Update the dates when the next announcement lands.
 EVENTS = [
-    ("Erollisi Day", "Erollisi Day", "Valentine's Day", (2, 5, 2, 18, 2026), ["Erollisi Day"]),
-    ("Chronoportal Phenomenon", "Chronoportal Phenomenon", "EverQuest anniversary", (3, 5, 3, 18, 2026), ["Chronoportal Phenomenon", "Chronoportals"]),
-    ("Brew Day", "Brew Day", "St. Patrick's Day", (3, 12, 3, 25, 2026), ["Brew Day"]),
-    ("Bristlebane Day", "Bristlebane Day", "April Fools' Day", (3, 27, 4, 10, 2026), ["Bristlebane Day"]),
-    ("Beast'r Eggstravaganza", "Beast'r Eggstravaganza", "Spring and Easter", (4, 3, 4, 9, 2026), ["Beast'r Eggstravaganza", "Beast'r"]),
-    ("Tinkerfest", "Tinkerfest", "", (6, 11, 6, 25, 2026), ["Tinkerfest"]),
-    ("Scorched Sky Celebration", "Scorched Sky", "Summer fireworks", (7, 2, 7, 15, 2026), ["Scorched Sky"]),
-    ("Oceansfull Festival", "Oceansfull Festival", "", (8, 6, 8, 20, 2026), ["Oceansfull Festival", "Oceansfull"]),
-    ("Nights of the Dead", "Nights of the Dead", "Halloween", (10, 9, 11, 2, 2026), ["Nights of the Dead"]),
-    ("Heroes' Festival", "Heroes' Festival Timeline", "EverQuest II's birthday", (11, 5, 11, 18, 2026), ["Heroes' Festival", "Heroes Festival"]),
-    ("Frostfell", "Frostfell", "Winter holidays", (12, 2, 1, 5, 2025), ["Frostfell"]),
+    ("Erollisi Day", "Erollisi Day", "Valentine's Day", (2, 4, 2, 17, 2027), ["Erollisi Day"]),
+    ("Chronoportal Phenomenon", "Chronoportal Phenomenon", "EverQuest anniversary", (3, 4, 3, 18, 2027), ["Chronoportal Phenomenon", "Chronoportals"]),
+    ("Brew Day", "Brew Day", "St. Patrick's Day", (3, 11, 3, 24, 2027), ["Brew Day"]),
+    ("Beast'r Eggstravaganza", "Beast'r Eggstravaganza", "Spring and Easter", (3, 25, 3, 31, 2027), ["Beast'r Eggstravaganza", "Beast'r"]),
+    ("Bristlebane Day", "Bristlebane Day", "April Fools' Day", (4, 1, 4, 15, 2027), ["Bristlebane Day"]),
+    ("Tinkerfest", "Tinkerfest", "", (6, 10, 6, 24, 2027), ["Tinkerfest"]),
+    ("Summer Jubilee", "Summer Jubilee", "Summer", (6, 10, 8, 19, 2027), ["Summer Jubilee"]),
+    ("Scorched Sky Celebration", "Scorched Sky", "Summer fireworks", (7, 1, 7, 14, 2027), ["Scorched Sky"]),
+    ("Oceansfull Festival", "Oceansfull Festival", "", (8, 5, 8, 19, 2027), ["Oceansfull Festival", "Oceansfull"]),
+    ("Nights of the Dead", "Nights of the Dead", "Halloween", (10, 8, 11, 1, 2027), ["Nights of the Dead"]),
+    ("Heroes' Festival", "Heroes' Festival Timeline", "EverQuest II's birthday", (11, 4, 11, 17, 2027), ["Heroes' Festival", "Heroes Festival"]),
+    ("Frostfell", "Frostfell", "Winter holidays", (12, 2, 1, 4, 2026), ["Frostfell"]),
     ("City Festival", "City Festival", "Monthly", (0, 1, 0, 7), ["City Festival"]),
     ("Moonlight Enchantments", "Moonlight Enchantments", "Monthly", (0, 20, 0, 21), ["Moonlight Enchantments"]),
     ("Year of Darkpaw", "Year of Darkpaw Timeline", "2024 only", None, ["Year of Darkpaw"]),
