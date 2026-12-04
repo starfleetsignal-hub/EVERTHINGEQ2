@@ -14,7 +14,7 @@ source:
 
 For the short version see Expansions and Adventure Packs.
 
-EverQuest II was originally released on November 9th, 2004 and now has 19 expansions along with 4 adventure packs. The game went completely [[Free-To-Play|Free-to-Play]] with the release of the Age of Discovery expansion on December 6th, 2011.
+EverQuest II was originally released on November 9th, 2004 and now has 22 expansions, with the 23rd, Descent to Val'Zyroth, launching December 9, 2026, along with 4 adventure packs. The game went completely [[Free-To-Play|Free-to-Play]] with the release of the Age of Discovery expansion on December 6th, 2011.
 
 Adventure Packs are also listed here, although they were not full expansions. They were intended to serve as additional downloadable content, purchased separately from the original game and subsequent expansions. Eventually the Adventure Packs were included with newer expansions released for the game. There were three Adventure Packs released in 2005 and 2006. The fourth, and last, Adventure Pack was released in 2015, nearly nine years later.
 
@@ -249,13 +249,15 @@ Rage of  Cthurath is the 22nd expansion for EverQuest II, plunging players int
 
 #### Descent to Val'Zyroth
 
-- Status: Beta (since October 13, 2026)
-- Releases: not announced yet
+- Status: Launches December 9, 2026 at 12:00 p.m. PT. Beta has been open since October 13, 2026, and runs until the expansion ships.
 - Levels: No level cap increase (stays at 135)
 - Free-to-Play: No
-- Zones: Val'Zyroth Ness, Keramos Caverns, Khor Boldir
+- Personas: All servers (Live, TLE, and Origins)
+- Places named on the official pages: Corathus Descent, Val'Zyroth Ness, Neriondalon, Khor Boldir, Keramos Caverns, the Duchy of the Dead
+- Raids: one raid zone on December 9, 2026; three more on January 12, 2027; tier two on February 9, 2027. Tier three (the Duchy of the Dead raids) arrives with the first game update. That date has not been announced yet.
+- Downtime: not announced yet
 
-Descent to Val'Zyroth is the 23rd expansion. Queen Cristanos makes her move, and players head down through Subtunaria into the Underfoot, uncover the dark elves' schemes in the Duchy of the Dead and fight alongside the Tontu molemen. It introduces Personas, which let a character level any class on the same character, along with new and improved Untold Heroic dungeons, an Epic mount scavenger hunt, new Collections, and new solo, heroic and raid content. Every pre-order edition includes beta access. See the [official expansion page](https://www.everquest2.com/descent-to-valzyroth).
+Descent to Val'Zyroth is the 23rd expansion. Queen Cristanos makes her move, and players head down through Subtunaria into the Underfoot, uncover the dark elves' schemes in the Duchy of the Dead and fight alongside the Tontu molemen. Personas let a character level any adventure class on the same character, on all servers. The expansion also adds new and improved Untold Heroic dungeons (the dungeon names have not been announced yet), an Epic mount scavenger hunt (the mount's name has not been announced yet), new Collections, and new solo, heroic and raid content. Every pre-order edition includes the Pilbippi Mudpuppy and a level 135 character boost. See the [official expansion page](https://www.everquest2.com/descent-to-valzyroth).
 
 ## Adventure Packs
 

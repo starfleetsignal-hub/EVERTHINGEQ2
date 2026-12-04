@@ -658,7 +658,7 @@ function calendar(list){
   const monthly = list.filter(e=>e.when && !e.when[0]), past = list.filter(e=>!e.when);
   return `<div class="crumbs"><a href="#home">Home</a> › Events</div>
   <div class="art-head"><h1>Holiday calendar</h1></div>
-  <p class="lede">EverQuest II's live events: seasonal quests, vendors, rewards and achievements, each gathered onto one page. Dates are the latest ones announced on each event's wiki page and change a little each year; where this year's dates aren't out yet, last year's are shown. The Calendar in the game's EQ2 menu has the exact times.</p>
+  <p class="lede">EverQuest II's live events: seasonal quests, vendors, rewards and achievements, each gathered onto one page. Dates follow the latest official announcement. The 2027 schedule was posted on the EverQuest II forums on December 2, 2026. Frostfell shows this year's run, December 2, 2026 through January 4, 2027. The Calendar in the game's EQ2 menu has the exact times.</p>
   ${META.wuoshi?wuoshiStatus(META.wuoshi):""}
   <h2>On now and coming up</h2><div class="evnow">${evSoon(list, 4).map(evCard).join("")}</div>
   <h2>Through the year</h2>
