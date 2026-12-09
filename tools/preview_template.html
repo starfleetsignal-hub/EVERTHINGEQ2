@@ -628,14 +628,20 @@ function datedEvents(list){
 function isoDate(s){
   if (!s) return "";
   const [y,m,d] = s.split("-").map(Number);
+  if (!y || !m || !d) return "";
   return `${MON[m-1]} ${d}, ${y}`;
+}
+function wuoshiNextSentence(w){
+  if (!w || !w.next) return "";
+  if (w.next_date && isoDate(w.next_date)) return `Next: <strong>${esc(w.next)}</strong> on <strong>${esc(isoDate(w.next_date))}</strong>.`;
+  return `Next: <strong>${esc(w.next)}</strong>. No unlock date has been announced.`;
 }
 function wuoshiStatus(w){
   if (!w) return "";
   return `<section class="news" id="wuoshi-status">
     <h2>Wuoshi</h2>
     <p class="derived">${esc(w.kind || "Time Locked Expansion server")}</p>
-    <p>Current expansion: <strong>${esc(w.current)}</strong>. Next: <strong>${esc(w.next)}</strong> on <strong>${esc(isoDate(w.next_date))}</strong>. Level cap stays at ${esc(String(w.level_cap))}.</p>
+    <p>Current expansion: <strong>${esc(w.current)}</strong>. ${wuoshiNextSentence(w)} Level cap stays at ${esc(String(w.level_cap))}.</p>
     <p><a href="#wuoshi">Wuoshi unlock calendar</a></p>
   </section>`;
 }
@@ -645,15 +651,16 @@ function wuoshiView(w){
     const tag = u.status === "current" ? `<span class="tag green">Current</span>`
               : u.status === "next" ? `<span class="tag">Next</span>`
               : `<span class="tag">Unlocked</span>`;
-    return `<tr><td>${esc(u.expansion)}</td><td>${esc(isoDate(u.date))}</td><td>${tag}</td><td class="num">${esc(String(u.level_cap ?? ""))}</td><td>${esc(u.note || "")}</td></tr>`;
+    const when = isoDate(u.date) || (u.status === "next" ? "Not announced" : "");
+    return `<tr><td>${esc(u.expansion)}</td><td>${esc(when)}</td><td>${tag}</td><td class="num">${esc(String(u.level_cap ?? ""))}</td><td>${esc(u.note || "")}</td></tr>`;
   }).join("");
   return `<div class="crumbs"><a href="#home">Home</a> › Events</div>
   <div class="art-head"><h1>Wuoshi progression</h1></div>
   <p class="lede">${esc(w.server)} is EverQuest II's current Time Locked Expansion server. ${esc(w.cadence)} The final expansion on this server will be ${esc(w.final_expansion)}.</p>
-  <p>Current expansion: <strong>${esc(w.current)}</strong>. Next: <strong>${esc(w.next)}</strong> on <strong>${esc(isoDate(w.next_date))}</strong>, per the official Discord announcement. No clock time has been posted.</p>
+  <p>Current expansion: <strong>${esc(w.current)}</strong>. ${wuoshiNextSentence(w)}</p>
   <p><a href="#news-time-locked-class-changes-december-9-2026">December 9 Time-Locked class changes</a> lists every ability line from that day's update notes tagged for Time-Locked servers.</p>
   <div class="tablewrap"><table><thead><tr><th>Expansion</th><th>Date</th><th>Status</th><th>Level cap</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="derived">${esc(w.notes || "")} Later unlock dates are not listed here until they are announced. See the <a href="#events">holiday calendar</a> and <a href="#x.${xslug("The Shadow Odyssey")}">The Shadow Odyssey</a>.</p>`;
+  <p class="derived">${esc(w.notes || "")} Unlock dates after the current expansion stay blank until they are announced. See the <a href="#events">holiday calendar</a> and <a href="#x.${xslug("The Shadow Odyssey")}">The Shadow Odyssey</a>.</p>`;
 }
 function calendar(list){
   const cur = new Date().getMonth() + 1;
