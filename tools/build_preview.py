@@ -101,6 +101,7 @@ def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: img(m.group(2), m.group(1)), s)
     s = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]*))?\]\]", wikilink, s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" rel="nofollow noopener" target="_blank">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\((#[^)]+)\)", r'<a href="\2">\1</a>', s)
     return emph(s)
 
 # Pictures shrunk for the site by tools/web_pictures.py live in images/w/<File_name>.webp (unpacked by the Pages build);
