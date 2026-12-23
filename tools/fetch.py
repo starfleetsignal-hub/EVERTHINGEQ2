@@ -50,6 +50,27 @@ def category_members(cat):
 def safe_name(title):
     return re.sub(r"[^A-Za-z0-9._-]+", "_", title)[:150] + ".json"
 
+def raw_filename(title, pageid):
+    """JSON file name for a wiki title. Distinct titles can sanitize to the same safe_name; keep both by adding the page id."""
+    name = safe_name(title)
+    path = os.path.join(RAW, name)
+    if os.path.exists(path):
+        try:
+            prev = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            prev = {}
+        if prev.get("title") and prev.get("title") != title:
+            return name[:-5] + "-%s.json" % pageid
+    return name
+
+def save_raw(rec):
+    """Write one raw page record and return its path."""
+    os.makedirs(RAW, exist_ok=True)
+    path = os.path.join(RAW, raw_filename(rec["title"], rec["pageid"]))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False)
+    return path
+
 def fetch_batch(batch):
     """Fetch up to 50 titles: wikitext, categories and redirect aliases, following API continuation."""
     saved, acc, cont = [], {}, {}
@@ -71,8 +92,7 @@ def fetch_batch(batch):
         rec = {"title": t, "pageid": p["pageid"], "revid": rev["revid"], "timestamp": rev["timestamp"],
                "categories": sorted(set(a["cats"])), "redirects": sorted(set(a["reds"])),
                "wikitext": rev["slots"]["main"]["content"]}
-        with open(os.path.join(RAW, safe_name(t)), "w") as f:
-            json.dump(rec, f, ensure_ascii=False)
+        save_raw(rec)
         saved.append(t)
     return saved
 

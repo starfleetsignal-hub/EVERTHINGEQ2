@@ -72,22 +72,93 @@ def page_states(titles):
                 out[t] = "article" if p and not p.get("missing") and not p.get("invalid") else "missing"
     return out
 
+def _scalar(raw):
+    """One YAML front-matter scalar, including quoted titles such as '[[Gladiator]]'."""
+    if raw is None: return ""
+    try:
+        val = yaml.safe_load(raw)
+    except Exception:
+        return raw.strip().strip("'\"")
+    if isinstance(val, str): return val
+    if val is None: return ""
+    return raw.strip().strip("'\"")
+
 def front(path):
-    """(title, source title) from a page's front matter, read without parsing the whole file."""
+    """(display title, source wiki title) from a page's front matter, read without parsing the whole file."""
     head = open(path, encoding="utf-8").read(20000).split("\n---", 1)[0]
     t = re.search(r"^title: (.*)$", head, re.M)
     s = re.search(r"^source:\n  title: (.*)$", head, re.M)
-    val = lambda m: str(yaml.safe_load(m.group(1))) if m else ""
-    return val(t), val(s)
+    return _scalar(t.group(1) if t else None), _scalar(s.group(1) if s else None)
+
+def wiki_title(path):
+    """Wiki page title for a converted file: source.title when present, otherwise the display title.
+
+    convert.py copies an infobox `title` into front matter, so the display title often differs from the wiki
+    page (Brell Serilis -> "Duke of Below", an AA that grants [[Gladiator]] -> "[[Gladiator]]"). Raw JSON files
+    and the content index are keyed by the wiki title.
+    """
+    t, s = front(path)
+    return s or t
 
 def index():
-    """Source title -> content files converted from it."""
+    """Wiki title -> content files converted from it."""
     out = {}
     for f in glob.glob(os.path.join(CONTENT, "*", "*.md")):
         if f.split(os.sep)[-2] in HAND_WRITTEN: continue
-        t, s = front(f)
-        out.setdefault(s or t, []).append(f)
+        out.setdefault(wiki_title(f), []).append(f)
     return out
+
+def raw_records():
+    """Wiki title -> raw JSON record fetched for this sync, independent of safe_name collisions."""
+    out = {}
+    for f in glob.glob(os.path.join(fetch.RAW, "*.json")):
+        rec = json.load(open(f, encoding="utf-8"))
+        if rec.get("title"): out[rec["title"]] = rec
+    return out
+
+def choose_dest(kind_dir, converted_path, key, same, records):
+    """Where to write a converted page: the existing file for this wiki title, or a free slug."""
+    if same: return same[0]
+    dest = os.path.join(CONTENT, kind_dir, os.path.basename(converted_path))
+    if not os.path.exists(dest) or wiki_title(dest) == key: return dest
+    rec = records.get(key) or {}
+    pageid = rec.get("pageid")
+    suffix = str(pageid) if pageid is not None else re.sub(r"[^A-Za-z0-9._-]+", "_", key)[:80]
+    stem = dest[:-3]
+    candidate = "%s-%s.md" % (stem, suffix)
+    n = 2
+    while os.path.exists(candidate) and wiki_title(candidate) != key:
+        candidate = "%s-%s-%s.md" % (stem, suffix, n)
+        n += 1
+    return candidate
+
+def apply_converted(records, remove):
+    """Write converted pages over content/, drop deleted wiki titles, and return (report fields, written paths)."""
+    idx = index()
+    report = {"new": [], "updated": [], "removed": [], "unchanged": 0}
+    written = []
+    for f in sorted(glob.glob(os.path.join(convert.CONTENT, "*", "*.md"))):
+        key = wiki_title(f)
+        kind_dir = f.split(os.sep)[-2]
+        old = idx.get(key, [])
+        same = [o for o in old if o.split(os.sep)[-2] == kind_dir]
+        dest = choose_dest(kind_dir, f, key, same, records)
+        new_text = open(f, encoding="utf-8").read()
+        if os.path.exists(dest):
+            old_text = open(dest, encoding="utf-8").read()
+            # assign_release.py adds expansion_source and may move expansion; compare without them
+            strip = lambda s: re.sub(r"^expansion(_source)?: .*\n", "", s, flags=re.M)
+            if strip(old_text) == strip(new_text): report["unchanged"] += 1; continue
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, "w", encoding="utf-8").write(new_text)
+        written.append(dest)
+        report["updated" if old else "new"].append(key)
+        for o in old:                                # the page changed type: drop the copy in the old folder
+            if o != dest and os.path.exists(o): os.remove(o)
+    for t in sorted(remove):
+        for o in idx.get(t, []):
+            if o not in written and os.path.exists(o): os.remove(o); report["removed"].append(t)
+    return report, written
 
 def new_pictures(files, have):
     """Picture and icon file names the given pages link to that the site doesn't host yet."""
@@ -145,41 +216,15 @@ def main():
     if a.dry_run:
         print(json.dumps({"fetch": sorted(fetch_titles), "remove": sorted(remove)}, indent=1, ensure_ascii=False)); return
 
-    idx = index()
     tmp = tempfile.mkdtemp()
     fetch.RAW = os.path.join(tmp, "raw"); os.makedirs(fetch.RAW)
+    convert.RAW = fetch.RAW
     convert.CONTENT = os.path.join(tmp, "content")
     got = fetch.fetch_pages(sorted(fetch_titles))
     if got: convert.main(sorted(glob.glob(os.path.join(fetch.RAW, "*.json"))))
 
-    report = {"since": since, "until": until, "new": [], "updated": [], "removed": [], "unchanged": 0}
-    written = []
-    for f in sorted(glob.glob(os.path.join(convert.CONTENT, "*", "*.md"))):
-        title, _ = front(f)
-        kind_dir = f.split(os.sep)[-2]
-        old = idx.get(title, [])
-        same = [o for o in old if o.split(os.sep)[-2] == kind_dir]
-        if same:
-            dest = same[0]
-        else:
-            dest = os.path.join(CONTENT, kind_dir, os.path.basename(f))
-            if os.path.exists(dest) and (front(dest)[1] or front(dest)[0]) != title:   # another page has this slug
-                dest = dest[:-3] + "-%s.md" % json.load(open(os.path.join(fetch.RAW, fetch.safe_name(title))))["pageid"]
-        new_text = open(f, encoding="utf-8").read()
-        if os.path.exists(dest):
-            old_text = open(dest, encoding="utf-8").read()
-            # assign_release.py adds expansion_source and may move expansion; compare without them
-            strip = lambda s: re.sub(r"^expansion(_source)?: .*\n", "", s, flags=re.M)
-            if strip(old_text) == strip(new_text): report["unchanged"] += 1; continue
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        open(dest, "w", encoding="utf-8").write(new_text)
-        written.append(dest)
-        report["updated" if old else "new"].append(title)
-        for o in old:                                # the page changed type: drop the copy in the old folder
-            if o != dest and os.path.exists(o): os.remove(o)
-    for t in sorted(remove):
-        for o in idx.get(t, []):
-            if o not in written and os.path.exists(o): os.remove(o); report["removed"].append(t)
+    applied, written = apply_converted(raw_records(), remove)
+    report = {"since": since, "until": until, **applied}
 
     have = json.load(open(PICTURES)) if os.path.exists(PICTURES) else {}
     have_lower = set(have) | {k.lower() for k in have}
